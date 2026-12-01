@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "collections": [
     {
       "id": "食譜",
@@ -831,7 +831,7 @@
       "id": "網友推薦好物",
       "emoji": "🛍️",
       "subLabel": "國家",
-      "count": 21,
+      "count": 22,
       "items": [
         {
           "id": "日本-Milbon歌德式護髮素",
@@ -862,6 +862,16 @@
           "photo": "photos/網友推薦好物/日本-銀座GINZASIX起司蛋糕.jpg",
           "link": "",
           "body": "# 銀座 GINZA SIX 起司蛋糕\n\n- **品項**:起司蛋糕(現場吃,配上打發鮮奶油)\n- **哪裡吃**:東京 銀座 GINZA SIX 地下 2 樓\n- **心得**:好吃得不得了,沾那奶油差點怒吼出來,推薦"
+        },
+        {
+          "id": "日本-KACOKEN御姬研防曬光采霜",
+          "name": "KACOKEN 日本御姬研 積極抗老防曬光采霜",
+          "sub": "日本",
+          "source": "IG @butterhalf.studio2.0",
+          "summary": "日本御姬研 KACOKEN 全物理性抗老防曬光采霜 SPF50+ PA++++,懶人偽素顏神器",
+          "photo": "photos/網友推薦好物/日本-KACOKEN御姬研防曬光采霜.jpg",
+          "link": "",
+          "body": "# KACOKEN 日本御姬研 積極抗老防曬光采霜\n\n- **品項**:KACOKEN 日本御姬研 積極抗老防曬光采霜(UV Protector Pro and Pollution Proof)\n- **防曬係數**:SPF50+ PA++++,全物理性防曬\n- **主打成分**:LPS 好菌養膚成分＋三重超級玻尿酸\n- **功效**:改善肌膚乾燥、防曬、預防斑點、抗老\n- **心得**:懶人偽素顏神器——快速提亮校色,省去層層堆疊上妝,一瓶搞定、減輕肌膚負擔。\n- **哪裡買／價格**:待補(截圖未拍到)"
         },
         {
           "id": "日本-KAMEYA山葵香鬆",
