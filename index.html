@@ -40,8 +40,12 @@
     .search input { width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 11px 14px; font-size: 15px; font-family: inherit; color: var(--ink); outline: none; }
     .search input:focus { border-color: var(--accent); }
     .group-label { font-family: var(--serif); font-size: 16px; font-weight: 900; color: var(--green); margin: 24px 2px 11px; padding-bottom: 7px; border-bottom: 1.5px solid var(--green); letter-spacing: .01em; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 11px; cursor: pointer; transition: transform .08s; }
-    .card:active { transform: scale(.985); }
+    /* 清單＝像手冊的條列:無卡框、細灰線分隔 */
+    .card { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 13px 4px; margin: 0; cursor: pointer; transition: background .1s; }
+    .card:active { background: #eef2f0; }
+    /* 編輯模式維持卡框,操作控制項才清楚 */
+    .card.editing { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; margin-bottom: 11px; }
+    .card.editing:active { background: var(--card); }
     .card .name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
     .card .name::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--green)); margin-right: 8px; vertical-align: middle; transform: translateY(-1.5px); }
     .card .summary { font-size: 13px; color: var(--sub); margin-top: 5px; line-height: 1.45; }
