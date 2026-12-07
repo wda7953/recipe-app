@@ -107,14 +107,29 @@
     .md p { font-size: 15px; margin: 8px 0; }
     .md strong { font-weight: 800; }
     .md a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+    /* 表格:像手冊的綠表頭+細灰格 */
+    .md table { width: 100%; border-collapse: collapse; margin: 9px 0; font-size: 13px; }
+    .md th, .md td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; line-height: 1.5; }
+    .md th { background: var(--green); color: #fff; font-weight: 700; }
+    .md tbody td, .md tr td { background: #fff; }
 
-    /* 清單內每則直接完整展開(像手冊整頁攤開,免點進詳情) */
-    .entry.md { padding: 10px 2px 20px; border-bottom: 1px solid var(--line); line-height: 1.6; }
+    /* 清單內每則直接完整展開(像手冊整頁攤開,免點進詳情)——走輕量排版 */
+    .entry.md { padding: 15px 2px 16px; border-bottom: 1px solid var(--line); line-height: 1.58; }
     .entry.md:last-child { border-bottom: 0; }
-    .entry.md h1 { font-size: 18px; margin: 2px 0 2px; }
-    .entry.md h2 { margin-top: 14px; }
-    .entry.md .md-hero { max-height: 280px; }
-    .entry.md .src { margin-top: 12px; }
+    .entry.md h1 { font-family: var(--serif); font-size: 16.5px; font-weight: 900; color: var(--ink); margin: 0 0 3px; letter-spacing: 0; }
+    .entry.md.has-dot h1::before { width: 8px; height: 8px; transform: translateY(-1.5px); }
+    .entry.md h2 { font-size: 11.5px; font-weight: 800; color: var(--sub); border-left: 0; padding: 0; margin: 12px 0 2px; letter-spacing: .06em; }
+    .entry.md p { font-size: 14.5px; margin: 3px 0; color: var(--ink); }
+    .entry.md ul, .entry.md ol { padding-left: 2px; }
+    .entry.md li { font-size: 14.5px; padding: 2.5px 0; border-bottom: 0; }
+    .entry.md li .b { color: var(--green); }
+    /* 瓶標那行:當英文名的小灰字,不要框 */
+    .entry.md blockquote.note { background: transparent; border: 0; border-radius: 0; padding: 0; margin: 2px 0 7px; color: var(--sub); font-size: 12.5px; }
+    /* ⚠️/待補 提醒:保留黃框但縮小 */
+    .entry.md blockquote { font-size: 12.5px; padding: 8px 10px; margin: 9px 0; }
+    .entry.md .md-hero { max-height: 220px; border-radius: 10px; margin: 6px 0 2px; }
+    .entry.md .src { margin-top: 9px; font-size: 11px; }
+    .entry.md table { font-size: 12.5px; }
     .entry.linkentry { cursor: pointer; }
     .entry.linkentry:active { background: #eef2f0; }
     .entry.linkentry .goext { color: var(--green); font-weight: 900; }
@@ -141,9 +156,28 @@
         // 連結 [文字](網址):只放行 http(s),其他協定不轉連結(防 javascript: 注入)
         .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
           '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-      for (let raw of lines) {
-        const line = raw.trimEnd();
+      const isRow = s => /^\|.*\|\s*$/.test(s);
+      const isSep = s => s.includes('-') && /^\|?[\s:|-]+\|?$/.test(s);
+      const cells = s => s.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      for (let idx = 0; idx < lines.length; idx++) {
+        const line = lines[idx].trimEnd();
         if (line === '') { closeList(); continue; }
+        // 表格:連續的 | … | 行(第二行是 |---| 則首行當表頭)
+        if (isRow(line.trim())) {
+          closeList();
+          const rows = [];
+          while (idx < lines.length && isRow(lines[idx].trim())) { rows.push(lines[idx].trim()); idx++; }
+          idx--;
+          const hasHead = rows[1] && isSep(rows[1]);
+          let t = '<table>';
+          rows.forEach((r, i) => {
+            if (i === 1 && hasHead) return;
+            const tag = (i === 0 && hasHead) ? 'th' : 'td';
+            t += '<tr>' + cells(r).map(c => `<${tag}>${inline(c)}</${tag}>`).join('') + '</tr>';
+          });
+          html += t + '</table>';
+          continue;
+        }
         let m;
         if ((m = line.match(/^#\s+(.+)/))) { closeList(); html += `<h1>${inline(m[1])}</h1>`; }
         else if ((m = line.match(/^##\s+(.+)/))) { closeList(); html += `<h2>${inline(m[1])}</h2>`; }
