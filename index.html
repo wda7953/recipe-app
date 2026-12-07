@@ -39,7 +39,11 @@
     .search { padding: 6px 4px 8px; }
     .search input { width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 11px 14px; font-size: 15px; font-family: inherit; color: var(--ink); outline: none; }
     .search input:focus { border-color: var(--accent); }
-    .group-label { font-family: var(--serif); font-size: 16px; font-weight: 900; color: var(--green); margin: 24px 2px 11px; padding-bottom: 7px; border-bottom: 1.5px solid var(--green); letter-spacing: .01em; }
+    .group-label { font-family: var(--serif); font-size: 16px; font-weight: 900; color: var(--green); margin: 24px 2px 11px; padding-bottom: 7px; border-bottom: 1.5px solid var(--green); letter-spacing: .01em; scroll-margin-top: 66px; }
+    /* 分類目錄(頂端快速跳) */
+    .toc { display: flex; flex-wrap: wrap; gap: 7px; padding: 2px 2px 4px; }
+    .tocchip { border: 1px solid var(--line); background: #fff; color: var(--green); font-family: inherit; font-size: 12.5px; font-weight: 700; border-radius: 20px; padding: 6px 12px; cursor: pointer; }
+    .tocchip:active { background: var(--green); color: #fff; }
     /* 清單＝像手冊的條列:無卡框、細灰線分隔 */
     .card { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 13px 4px; margin: 0; cursor: pointer; transition: background .1s; }
     .card:active { background: #eef2f0; }
@@ -127,13 +131,21 @@
     .entry.md blockquote.note { background: transparent; border: 0; border-radius: 0; padding: 0; margin: 2px 0 7px; color: var(--sub); font-size: 12.5px; }
     /* ⚠️/待補 提醒:保留黃框但縮小 */
     .entry.md blockquote { font-size: 12.5px; padding: 8px 10px; margin: 9px 0; }
-    .entry.md .md-hero { max-height: 220px; border-radius: 10px; margin: 6px 0 2px; }
+    .entry.md .md-hero { max-height: 160px; border-radius: 10px; margin: 6px 0 1px; cursor: zoom-in; }
+    .entry.md .phcap { font-size: 11px; color: var(--sub); margin: 1px 0 3px; }
     .entry.md .src { margin-top: 9px; font-size: 11px; }
     .entry.md table { font-size: 12.5px; }
     .entry.linkentry { cursor: pointer; }
     .entry.linkentry:active { background: #eef2f0; }
     .entry.linkentry .goext { color: var(--green); font-weight: 900; }
     .entry.linkentry .esum { font-size: 14px; color: var(--sub); margin-top: 6px; }
+    .md .md-hero { cursor: zoom-in; }
+
+    /* 點圖放大:全螢幕燈箱 */
+    #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+    #lightbox.show { display: flex; }
+    #lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+    #lightbox .lbclose { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 24px; border: 0; cursor: pointer; line-height: 1; }
   </style>
 </head>
 <body>
@@ -366,6 +378,20 @@
       if (!sticky) _toastT = setTimeout(() => t.classList.remove('show'), 1800);
     }
 
+    // 點圖放大:全螢幕燈箱(點任意處關閉)
+    function openLightbox(src) {
+      if (!src) return;
+      let lb = document.getElementById('lightbox');
+      if (!lb) {
+        lb = document.createElement('div'); lb.id = 'lightbox';
+        lb.innerHTML = '<button class="lbclose" aria-label="關閉">×</button><img alt="">';
+        document.body.appendChild(lb);
+        lb.onclick = () => lb.classList.remove('show');
+      }
+      lb.querySelector('img').src = src;
+      lb.classList.add('show');
+    }
+
     // 一張卡片(edit=true 時顯示排序/改分類控制)
     function cardHTML(it, cid, edit) {
       const body = `<div class="card-body">
@@ -429,15 +455,21 @@
           </article>`;
       }
       const ph = effPhoto(it);
-      const hero = ph ? `<img class="md-hero" src="${encodeURI(ph)}" alt="" loading="lazy">` : '';
+      const hero = ph ? `<img class="md-hero" src="${encodeURI(ph)}" alt="" loading="lazy"><div class="phcap">輕點圖片放大</div>` : '';
       return `<article class="entry md${hasDot}"${dotStyle}>${hero}${renderMd(it.body)}${it.source ? `<div class="src">來源:${esc(it.source)}</div>` : ''}</article>`;
+    }
+
+    // 頂端分類目錄(點一下跳到該區)
+    function tocHTML(cats) {
+      if (!cats || cats.length < 2) return '';
+      return `<nav class="toc">` + cats.map(c => `<button class="tocchip" data-go="${esc(c)}">${esc(c)}</button>`).join('') + `</nav>`;
     }
 
     // 一個分類的區塊(edit 時分類標題有上下箭頭;瀏覽時每則完整展開)
     function groupHTML(cid, cat, items, edit) {
       const head = edit
         ? `<div class="group-label edit"><span>${esc(cat)}</span><span class="catmv"><button data-catact="up" data-cat="${esc(cat)}">↑</button><button data-catact="down" data-cat="${esc(cat)}">↓</button></span></div>`
-        : `<div class="group-label">${esc(cat)}</div>`;
+        : `<div class="group-label" data-cat="${esc(cat)}">${esc(cat)}</div>`;
       const rows = edit
         ? items.map(it => cardHTML(it, cid, edit)).join('')
         : items.map(it => entryHTML(it, cid)).join('');
@@ -464,15 +496,16 @@
       }
       const q = (query || '').trim().toLowerCase();
       const list = eff.filter(it => !q || (it.name + it.summary + it.body).toLowerCase().includes(q));
-      let body;
+      let body, toc = '';
       if (!list.length) {
         body = `<div class="empty-msg">找不到符合的內容</div>`;
       } else {
         const { cats, groups } = buildGroups(cid, list);
         body = cats.map(cat => groupHTML(cid, cat, groups[cat], false)).join('');
+        if (!q) toc = tocHTML(cats);   // 沒搜尋時才顯示目錄
       }
       const searchBox = `<div class="search"><input id="q" type="search" placeholder="在「${esc(c.id)}」裡搜尋…" autocomplete="off" value="${esc(query || '')}"></div>`;
-      return bar + `<div class="content">${searchBox}${body}</div>`;
+      return bar + `<div class="content">${searchBox}${toc}${body}</div>`;
     }
 
     function viewDetail(cid, iid) {
@@ -521,6 +554,12 @@
         const qi = document.getElementById('q');
         if (qi) qi.oninput = e => { sessionQuery = e.target.value; renderListOnly(cid, sessionQuery); };
       }
+      // 目錄跳轉 + 點圖放大(瀏覽與詳情都適用)
+      app.querySelectorAll('.tocchip').forEach(el => el.onclick = () => {
+        const t = [...app.querySelectorAll('.group-label')].find(g => g.dataset.cat === el.dataset.go);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      app.querySelectorAll('.md-hero').forEach(el => el.onclick = e => { e.stopPropagation(); openLightbox(el.getAttribute('src')); });
       window.scrollTo(0, 0);
     }
     let sessionQuery = '';
@@ -534,8 +573,14 @@
       Array.from(content.children).forEach(ch => { if (!ch.classList.contains('search')) ch.remove(); });
       if (!list.length) { content.insertAdjacentHTML('beforeend', `<div class="empty-msg">找不到符合的內容</div>`); return; }
       const { cats, groups } = buildGroups(cid, list);
-      content.insertAdjacentHTML('beforeend', cats.map(cat => groupHTML(cid, cat, groups[cat], false)).join(''));
+      const toc = !q ? tocHTML(cats) : '';
+      content.insertAdjacentHTML('beforeend', toc + cats.map(cat => groupHTML(cid, cat, groups[cat], false)).join(''));
       content.querySelectorAll('.entry.linkentry').forEach(el => el.onclick = () => window.open(el.dataset.link, '_blank', 'noopener'));
+      content.querySelectorAll('.tocchip').forEach(el => el.onclick = () => {
+        const t = [...content.querySelectorAll('.group-label')].find(g => g.dataset.cat === el.dataset.go);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      content.querySelectorAll('.md-hero').forEach(el => el.onclick = e => { e.stopPropagation(); openLightbox(el.getAttribute('src')); });
     }
 
     window.addEventListener('hashchange', render);
