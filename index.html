@@ -107,6 +107,18 @@
     .md p { font-size: 15px; margin: 8px 0; }
     .md strong { font-weight: 800; }
     .md a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+
+    /* 清單內每則直接完整展開(像手冊整頁攤開,免點進詳情) */
+    .entry.md { padding: 10px 2px 20px; border-bottom: 1px solid var(--line); line-height: 1.6; }
+    .entry.md:last-child { border-bottom: 0; }
+    .entry.md h1 { font-size: 18px; margin: 2px 0 2px; }
+    .entry.md h2 { margin-top: 14px; }
+    .entry.md .md-hero { max-height: 280px; }
+    .entry.md .src { margin-top: 12px; }
+    .entry.linkentry { cursor: pointer; }
+    .entry.linkentry:active { background: #eef2f0; }
+    .entry.linkentry .goext { color: var(--green); font-weight: 900; }
+    .entry.linkentry .esum { font-size: 14px; color: var(--sub); margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -371,12 +383,31 @@
         <div class="content"><div class="home-grid">${cards}</div></div>`;
     }
 
-    // 一個分類的區塊(edit 時分類標題有上下箭頭)
+    // 瀏覽模式:每則直接完整展開(像手冊),免點進詳情
+    function entryHTML(it, cid) {
+      const dotStyle = it.dot ? ` style="--dot:${it.dot}"` : '';
+      const hasDot = it.dot ? ' has-dot' : '';
+      // 外部捷徑/連結類:維持點一下開連結
+      if (it.link) {
+        return `<article class="entry md linkentry${hasDot}"${dotStyle} data-link="${esc(it.link)}">
+            <h1>${esc(it.name)} <span class="goext">↗</span></h1>
+            ${it.summary ? `<div class="esum">${esc(it.summary)}</div>` : ''}
+          </article>`;
+      }
+      const ph = effPhoto(it);
+      const hero = ph ? `<img class="md-hero" src="${encodeURI(ph)}" alt="" loading="lazy">` : '';
+      return `<article class="entry md${hasDot}"${dotStyle}>${hero}${renderMd(it.body)}${it.source ? `<div class="src">來源:${esc(it.source)}</div>` : ''}</article>`;
+    }
+
+    // 一個分類的區塊(edit 時分類標題有上下箭頭;瀏覽時每則完整展開)
     function groupHTML(cid, cat, items, edit) {
       const head = edit
         ? `<div class="group-label edit"><span>${esc(cat)}</span><span class="catmv"><button data-catact="up" data-cat="${esc(cat)}">↑</button><button data-catact="down" data-cat="${esc(cat)}">↓</button></span></div>`
         : `<div class="group-label">${esc(cat)}</div>`;
-      return head + items.map(it => cardHTML(it, cid, edit)).join('');
+      const rows = edit
+        ? items.map(it => cardHTML(it, cid, edit)).join('')
+        : items.map(it => entryHTML(it, cid)).join('');
+      return head + rows;
     }
 
     function viewCollection(cid, query) {
@@ -452,10 +483,7 @@
         app.querySelectorAll('.delcard').forEach(el => el.onclick = () => deleteCard(el.dataset.nc, el.dataset.i));
         app.querySelectorAll('.restore').forEach(el => el.onclick = () => restoreCard(el.dataset.nc, el.dataset.i));
       } else {
-        app.querySelectorAll('.card').forEach(el => el.onclick = () => {
-          if (el.dataset.link) { window.open(el.dataset.link, '_blank', 'noopener'); return; }
-          location.hash = 'i/' + encodeURIComponent(cid) + '/' + encodeURIComponent(el.dataset.i);
-        });
+        app.querySelectorAll('.entry.linkentry').forEach(el => el.onclick = () => window.open(el.dataset.link, '_blank', 'noopener'));
         const qi = document.getElementById('q');
         if (qi) qi.oninput = e => { sessionQuery = e.target.value; renderListOnly(cid, sessionQuery); };
       }
@@ -473,10 +501,7 @@
       if (!list.length) { content.insertAdjacentHTML('beforeend', `<div class="empty-msg">找不到符合的內容</div>`); return; }
       const { cats, groups } = buildGroups(cid, list);
       content.insertAdjacentHTML('beforeend', cats.map(cat => groupHTML(cid, cat, groups[cat], false)).join(''));
-      content.querySelectorAll('.card').forEach(el => el.onclick = () => {
-        if (el.dataset.link) { window.open(el.dataset.link, '_blank', 'noopener'); return; }
-        location.hash = 'i/' + encodeURIComponent(cid) + '/' + encodeURIComponent(el.dataset.i);
-      });
+      content.querySelectorAll('.entry.linkentry').forEach(el => el.onclick = () => window.open(el.dataset.link, '_blank', 'noopener'));
     }
 
     window.addEventListener('hashchange', render);
