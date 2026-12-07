@@ -69,6 +69,9 @@ function readCollection(c) {
       // 連結欄:有填 http(s) 網址時,卡片直接開此連結(不進詳情頁),給「清單」放 App 捷徑用
       const linkRaw = String(meta['連結'] || meta['link'] || '').trim();
       const link = /^https?:\/\//.test(linkRaw) ? linkRaw : '';
+      // 瓶色:精油卡照悠樂芳瓶身色的圓點色(只收 #rrggbb,其餘忽略防注入)
+      const dotRaw = String(meta['瓶色'] || '').trim();
+      const dot = /^#[0-9a-fA-F]{6}$/.test(dotRaw) ? dotRaw : '';
       return {
         id,
         name: extractTitle(body) || id,
@@ -77,6 +80,7 @@ function readCollection(c) {
         summary: meta.summary || '',
         photo,
         link,
+        dot,
         body,
       };
     });

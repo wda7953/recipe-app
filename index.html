@@ -43,7 +43,7 @@
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 11px; cursor: pointer; transition: transform .08s; }
     .card:active { transform: scale(.985); }
     .card .name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
-    .card .name::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: middle; transform: translateY(-1.5px); }
+    .card .name::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--green)); margin-right: 8px; vertical-align: middle; transform: translateY(-1.5px); }
     .card .summary { font-size: 13px; color: var(--sub); margin-top: 5px; line-height: 1.45; }
     .card .meta { font-size: 11px; color: var(--sub); margin-top: 8px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
     .card .meta > span { overflow-wrap: anywhere; min-width: 0; }
@@ -91,6 +91,7 @@
     /* 詳情 markdown */
     .md { padding: 8px 18px 60px; line-height: 1.65; }
     .md h1 { font-family: var(--serif); font-size: 22px; font-weight: 900; margin: 4px 0 4px; letter-spacing: -.01em; color: var(--green); }
+    .md.has-dot h1::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--green)); margin-right: 9px; vertical-align: middle; transform: translateY(-2px); }
     .md .src { font-size: 12px; color: var(--sub); margin-top: 20px; }
     .md h2 { font-size: 15px; font-weight: 800; margin: 22px 0 8px; color: var(--accent-ink); border-left: 3px solid var(--accent); padding-left: 8px; }
     .md ul, .md ol { margin: 0 0 4px; padding-left: 6px; list-style: none; }
@@ -318,7 +319,7 @@
     // 一張卡片(edit=true 時顯示排序/改分類控制)
     function cardHTML(it, cid, edit) {
       const body = `<div class="card-body">
-          <div class="name">${esc(it.name)}</div>
+          <div class="name"${it.dot ? ` style="--dot:${it.dot}"` : ''}>${esc(it.name)}</div>
           ${it.summary ? `<div class="summary">${esc(it.summary)}</div>` : ''}
           <div class="meta"><span class="tag">${esc(edit ? effCat(cid, it) : it.sub)}</span>${it.source ? `<span>${esc(trunc(it.source, 18))}</span>` : ''}</div>
         </div>`;
@@ -411,7 +412,7 @@
       const ph = effPhoto(it);
       const hero = ph ? `<img class="md-hero" src="${encodeURI(ph)}" alt="">` : '';
       return `<div class="bar"><button class="back" data-back="c/${esc(cid)}">‹</button><div class="t">${esc(it.name)}</div></div>
-        <div class="md">${hero}${renderMd(it.body)}${it.source ? `<div class="src">來源:${esc(it.source)}</div>` : ''}</div>`;
+        <div class="md${it.dot ? ' has-dot' : ''}"${it.dot ? ` style="--dot:${it.dot}"` : ''}>${hero}${renderMd(it.body)}${it.source ? `<div class="src">來源:${esc(it.source)}</div>` : ''}</div>`;
     }
 
     // ===== 路由 =====
