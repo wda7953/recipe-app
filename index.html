@@ -8,20 +8,21 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#E8825A">
+  <meta name="theme-color" content="#1B4232">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
   <style>
     :root {
-      --bg: #fbf6f0; --card: #ffffff; --ink: #3a2a20; --sub: #9a8578;
-      --line: #efe4d8; --accent: #E8825A; --accent-ink: #c9552e; --warn: #b98900;
+      --bg: #f6f8f7; --card: #ffffff; --ink: #20302a; --sub: #6e7d76;
+      --line: #e4e9e8; --green: #1b4232; --accent: #1b4232; --accent-ink: #1b4232; --warn: #b08a2e;
+      --serif: "Noto Serif TC", Georgia, serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { overflow-x: hidden; max-width: 100%; }
     body { font-family: "Noto Sans TC", system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
     .header { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: calc(16px + env(safe-area-inset-top)) 18px 10px; }
-    .header h1 { font-size: 24px; font-weight: 900; letter-spacing: -.02em; }
+    .header h1 { font-family: var(--serif); font-size: 25px; font-weight: 900; letter-spacing: -.01em; color: var(--green); }
     .header .count { font-size: 12px; color: var(--sub); margin-top: 3px; }
     .content { padding: 6px 14px 48px; }
 
@@ -30,7 +31,7 @@
     .coll-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 16px; cursor: pointer; transition: transform .08s; min-height: 116px; display: flex; flex-direction: column; justify-content: space-between; }
     .coll-card:active { transform: scale(.97); }
     .coll-card .emoji { font-size: 34px; line-height: 1; }
-    .coll-card .name { font-size: 17px; font-weight: 800; margin-top: 12px; }
+    .coll-card .name { font-family: var(--serif); font-size: 17px; font-weight: 900; margin-top: 12px; color: var(--green); }
     .coll-card .n { font-size: 12px; color: var(--sub); margin-top: 3px; }
     .coll-card.empty { opacity: .6; }
 
@@ -38,15 +39,16 @@
     .search { padding: 6px 4px 8px; }
     .search input { width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 11px 14px; font-size: 15px; font-family: inherit; color: var(--ink); outline: none; }
     .search input:focus { border-color: var(--accent); }
-    .group-label { font-size: 13px; font-weight: 700; color: var(--sub); margin: 16px 6px 8px; }
+    .group-label { font-family: var(--serif); font-size: 16px; font-weight: 900; color: var(--green); margin: 24px 2px 11px; padding-bottom: 7px; border-bottom: 1.5px solid var(--green); letter-spacing: .01em; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 11px; cursor: pointer; transition: transform .08s; }
     .card:active { transform: scale(.985); }
     .card .name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+    .card .name::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: middle; transform: translateY(-1.5px); }
     .card .summary { font-size: 13px; color: var(--sub); margin-top: 5px; line-height: 1.45; }
     .card .meta { font-size: 11px; color: var(--sub); margin-top: 8px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
     .card .meta > span { overflow-wrap: anywhere; min-width: 0; }
     .card .name, .card .summary { overflow-wrap: anywhere; }
-    .tag { background: #fdeee6; color: var(--accent-ink); border-radius: 6px; padding: 2px 7px; font-weight: 700; }
+    .tag { background: #e8f0ec; color: var(--green); border-radius: 6px; padding: 2px 7px; font-weight: 700; }
     .card.is-link { position: relative; }
     .card.is-link .name::after { content: ''; }
     .card .ext { position: absolute; top: 13px; right: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
@@ -69,7 +71,7 @@
     .editrow .catsel { flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 8px; font-size: 13px; font-family: inherit; background: #fff; color: var(--ink); }
     .editrow.move { margin-top: 8px; }
     .editrow.move .mvlbl { font-size: 12px; font-weight: 700; color: var(--sub); flex: 0 0 auto; }
-    .editrow.move .movecoll { flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 8px; font-size: 13px; font-family: inherit; background: #fff8f4; color: var(--accent-ink); font-weight: 700; }
+    .editrow.move .movecoll { flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 8px; font-size: 13px; font-family: inherit; background: #f1f6f3; color: var(--green); font-weight: 700; }
     .editrow.photo .phprev { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: var(--line); flex: 0 0 auto; }
     .editrow.photo .phprev.none { display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--sub); border: 1px dashed var(--line); }
     .editrow.photo .photobtn { flex: 1; min-width: 0; border: 1.5px solid var(--accent); background: #fff; border-radius: 8px; padding: 8px; font-size: 13px; font-weight: 700; font-family: inherit; color: var(--accent-ink); cursor: pointer; }
@@ -77,18 +79,18 @@
     .editrow.del { margin-top: 8px; }
     .editrow.del .delcard { flex: 1; border: 1.5px solid #e6b0a0; background: #fff6f4; border-radius: 8px; padding: 9px; font-size: 13px; font-weight: 700; font-family: inherit; color: #c0392b; cursor: pointer; }
     .group-label.del-label { color: #c0392b; margin-top: 22px; }
-    .card.hidden-card { opacity: .6; background: #faf3f1; }
+    .card.hidden-card { opacity: .6; background: #eef2f0; }
     .card.hidden-card .editrow { margin-top: 8px; }
     .card.hidden-card .restore { flex: 1; border: 1.5px solid var(--line); background: #fff; border-radius: 8px; padding: 8px; font-size: 13px; font-weight: 700; font-family: inherit; color: var(--accent-ink); cursor: pointer; }
     .edit-hint { font-size: 12px; color: var(--sub); padding: 2px 6px 8px; line-height: 1.5; }
 
     /* 上傳提示 toast */
-    #toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(12px); background: rgba(58,42,32,.94); color: #fff; font-size: 13.5px; font-weight: 600; padding: 10px 18px; border-radius: 22px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 100; max-width: 80%; text-align: center; }
+    #toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(12px); background: rgba(27,66,50,.95); color: #fff; font-size: 13.5px; font-weight: 600; padding: 10px 18px; border-radius: 22px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 100; max-width: 80%; text-align: center; }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* 詳情 markdown */
     .md { padding: 8px 18px 60px; line-height: 1.65; }
-    .md h1 { font-size: 21px; font-weight: 900; margin: 4px 0 4px; letter-spacing: -.02em; }
+    .md h1 { font-family: var(--serif); font-size: 22px; font-weight: 900; margin: 4px 0 4px; letter-spacing: -.01em; color: var(--green); }
     .md .src { font-size: 12px; color: var(--sub); margin-top: 20px; }
     .md h2 { font-size: 15px; font-weight: 800; margin: 22px 0 8px; color: var(--accent-ink); border-left: 3px solid var(--accent); padding-left: 8px; }
     .md ul, .md ol { margin: 0 0 4px; padding-left: 6px; list-style: none; }
@@ -360,7 +362,7 @@
           <div class="emoji">${c.emoji}</div>
           <div><div class="name">${esc(c.id)}</div><div class="n">${counts[c.id]} 則</div></div>
         </div>`).join('');
-      return `<div class="header"><h1>📚 收藏庫</h1><div class="count">共 ${total} 則・${DATA.collections.length} 個主題</div></div>
+      return `<div class="header"><h1>收藏庫</h1><div class="count">共 ${total} 則・${DATA.collections.length} 個主題</div></div>
         <div class="content"><div class="home-grid">${cards}</div></div>`;
     }
 
