@@ -151,18 +151,21 @@
 
     /* ===== 食譜:圖牆版型(照片磚牆,點開看完整) ===== */
     .gcat { font-family: var(--serif); font-size: 15px; font-weight: 900; color: var(--green); margin: 22px 2px 11px; padding-bottom: 7px; border-bottom: 1.5px solid var(--green); letter-spacing: .01em; scroll-margin-top: 66px; }
-    .gal { column-count: 3; column-gap: 8px; }
-    .tile { break-inside: avoid; margin-bottom: 9px; border-radius: 13px; overflow: hidden; position: relative; cursor: pointer; color: #fff; background: var(--green); }
+    .gal { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+    /* 有圖磚:1/4 寬小方塊(縮小一半以上) */
+    .tile { flex: 0 0 calc(25% - 6px); border-radius: 11px; overflow: hidden; position: relative; cursor: pointer; color: #fff; background: var(--green); }
     .tile:active { opacity: .92; }
-    .tile img.tp { display: block; width: 100%; height: auto; }
-    .tile .shade { position: absolute; left: 0; right: 0; top: 0; bottom: 38%; background: linear-gradient(to bottom, rgba(12,20,16,.84), transparent); }
-    .tile .tt { position: absolute; left: 0; right: 0; top: 0; padding: 8px 9px 9px; z-index: 2; }
-    .tile.txt { min-height: 92px; background: #eef3f0; border: 1px solid var(--line); color: var(--ink); }
-    .tile.txt .tt { position: relative; }
-    .tile .tcat { font-size: 9px; letter-spacing: .04em; opacity: .9; font-weight: 600; }
-    .tile.txt .tcat { color: var(--green); opacity: 1; }
-    .tile .tnm { font-family: var(--serif); font-size: 13px; font-weight: 700; line-height: 1.22; margin-top: 3px; overflow-wrap: anywhere; }
-    .tile.txt .tsum { font-size: 10.5px; color: var(--sub); margin-top: 5px; line-height: 1.45; }
+    .tile img.tp { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; }
+    .tile .shade { position: absolute; left: 0; right: 0; top: 0; bottom: 40%; background: linear-gradient(to bottom, rgba(12,20,16,.86), transparent); }
+    .tile .tt { position: absolute; left: 0; right: 0; top: 0; padding: 6px 7px 7px; z-index: 2; }
+    .tile .tcat { display: none; }
+    .tile .tnm { font-family: var(--serif); font-size: 10.5px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    /* 無圖磚:1/2 寬大卡(放大、可讀) */
+    .tile.txt { flex: 0 0 calc(50% - 4px); min-height: 116px; background: #eef3f0; border: 1px solid var(--line); color: var(--ink); }
+    .tile.txt .tt { position: relative; padding: 13px 14px 14px; }
+    .tile.txt .tcat { display: block; font-size: 9.5px; letter-spacing: .05em; color: var(--green); opacity: 1; font-weight: 600; }
+    .tile.txt .tnm { font-size: 15.5px; line-height: 1.26; margin-top: 4px; display: block; -webkit-line-clamp: unset; }
+    .tile.txt .tsum { font-size: 11.5px; color: var(--sub); margin-top: 7px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
     /* ===== 精油:索引字典版型(邊緣分類索引+密集條列) ===== */
     .idxwrap { padding-right: 34px; }
