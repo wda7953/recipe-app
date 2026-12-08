@@ -26,14 +26,22 @@
     .header .count { font-size: 12px; color: var(--sub); margin-top: 3px; }
     .content { padding: 6px 14px 48px; }
 
-    /* 目錄首頁 */
-    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 6px; }
-    .coll-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 16px; cursor: pointer; transition: transform .08s; min-height: 116px; display: flex; flex-direction: column; justify-content: space-between; }
-    .coll-card:active { transform: scale(.97); }
-    .coll-card .emoji { font-size: 34px; line-height: 1; }
-    .coll-card .name { font-family: var(--serif); font-size: 17px; font-weight: 900; margin-top: 12px; color: var(--green); }
-    .coll-card .n { font-size: 12px; color: var(--sub); margin-top: 3px; }
-    .coll-card.empty { opacity: .6; }
+    /* 目錄首頁・創刊號 */
+    .home-kicker { font-size: 10.5px; letter-spacing: .22em; color: var(--sub); font-weight: 700; margin-bottom: 5px; }
+    .hero { position: relative; border-radius: 18px; overflow: hidden; background: var(--green); color: #fff; padding: 22px 18px 20px; min-height: 172px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; transition: transform .08s; }
+    .hero:active { transform: scale(.98); }
+    .hero .bgemoji { position: absolute; right: -6px; top: -16px; font-size: 128px; line-height: 1; opacity: .14; }
+    .hero .feat { font-size: 10.5px; letter-spacing: .2em; font-weight: 700; opacity: .85; position: relative; }
+    .hero h2 { font-family: var(--serif); font-size: 30px; font-weight: 900; margin-top: 4px; position: relative; }
+    .hero .hc { font-size: 12.5px; opacity: .85; margin-top: 5px; position: relative; }
+    .mlist { margin-top: 14px; }
+    .mrow { display: flex; align-items: center; gap: 13px; padding: 14px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .mrow:last-child { border-bottom: 0; }
+    .mrow:active { background: #eef3f0; }
+    .mrow .e { font-size: 23px; width: 30px; text-align: center; flex: none; }
+    .mrow .mn { font-family: var(--serif); font-size: 16.5px; font-weight: 900; color: var(--green); flex: 1; }
+    .mrow.off .mn { color: #9aa8a2; }
+    .mrow .mc { font-size: 12px; color: var(--sub); font-weight: 600; background: #eef3f0; padding: 3px 11px; border-radius: 999px; flex: none; }
 
     /* 搜尋 + 分類卡片 */
     .search { padding: 6px 4px 8px; }
@@ -464,13 +472,23 @@
     function viewHome() {
       const counts = {}; DATA.collections.forEach(c => counts[c.id] = effItems(c.id).length);
       const total = DATA.collections.reduce((s, c) => s + counts[c.id], 0);
-      let cards = DATA.collections.map(c =>
-        `<div class="coll-card ${counts[c.id] ? '' : 'empty'}" data-c="${esc(c.id)}">
-          <div class="emoji">${c.emoji}</div>
-          <div><div class="name">${esc(c.id)}</div><div class="n">${counts[c.id]} 則</div></div>
+      // 主打主題：每次打開從「有內容」的主題隨機挑一個當封面
+      const withItems = DATA.collections.filter(c => counts[c.id] > 0);
+      const pool = withItems.length ? withItems : DATA.collections;
+      const feat = pool[Math.floor(Math.random() * pool.length)];
+      const hero = `<div class="hero" data-c="${esc(feat.id)}">
+          <div class="bgemoji">${feat.emoji}</div>
+          <div class="feat">主 打 主 題</div>
+          <h2>${esc(feat.id)}</h2>
+          <div class="hc">${counts[feat.id]} 則</div>
+        </div>`;
+      const rows = DATA.collections.filter(c => c.id !== feat.id).map(c =>
+        `<div class="mrow ${counts[c.id] ? '' : 'off'}" data-c="${esc(c.id)}">
+          <div class="e">${c.emoji}</div><div class="mn">${esc(c.id)}</div>
+          <div class="mc">${counts[c.id]}</div>
         </div>`).join('');
-      return `<div class="header"><h1>收藏庫</h1><div class="count">共 ${total} 則・${DATA.collections.length} 個主題</div></div>
-        <div class="content"><div class="home-grid">${cards}</div></div>`;
+      return `<div class="header"><div class="home-kicker">MY LIBRARY</div><h1>收藏庫</h1><div class="count">共 ${total} 則・${DATA.collections.length} 個主題</div></div>
+        <div class="content">${hero}<div class="mlist">${rows}</div></div>`;
     }
 
     // 瀏覽模式:每則直接完整展開(像手冊),免點進詳情
@@ -601,7 +619,7 @@
       app.innerHTML = html;
       const cid = inColl ? decodeURIComponent((h.match(/^c\/(.+)$/) || [])[1]) : null;
 
-      app.querySelectorAll('.coll-card').forEach(el => el.onclick = () => { sessionQuery = ''; editMode = false; location.hash = 'c/' + encodeURIComponent(el.dataset.c); });
+      app.querySelectorAll('[data-c]').forEach(el => el.onclick = () => { sessionQuery = ''; editMode = false; location.hash = 'c/' + encodeURIComponent(el.dataset.c); });
       app.querySelectorAll('.back').forEach(el => el.onclick = () => { sessionQuery = ''; editMode = false; location.hash = el.dataset.back === 'home' ? '' : el.dataset.back; });
 
       const et = document.getElementById('editToggle');
