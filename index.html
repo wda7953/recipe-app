@@ -141,6 +141,35 @@
     .entry.linkentry .esum { font-size: 14px; color: var(--sub); margin-top: 6px; }
     .md .md-hero { cursor: zoom-in; }
 
+    /* ===== 食譜:圖牆版型(照片磚牆,點開看完整) ===== */
+    .gcat { font-family: var(--serif); font-size: 15px; font-weight: 900; color: var(--green); margin: 22px 2px 11px; padding-bottom: 7px; border-bottom: 1.5px solid var(--green); letter-spacing: .01em; scroll-margin-top: 66px; }
+    .gal { column-count: 2; column-gap: 9px; }
+    .tile { break-inside: avoid; margin-bottom: 9px; border-radius: 13px; overflow: hidden; position: relative; cursor: pointer; color: #fff; background: var(--green); }
+    .tile:active { opacity: .92; }
+    .tile img.tp { display: block; width: 100%; height: auto; }
+    .tile .shade { position: absolute; left: 0; right: 0; bottom: 0; top: 38%; background: linear-gradient(to top, rgba(12,20,16,.84), transparent); }
+    .tile .tt { position: absolute; left: 0; right: 0; bottom: 0; padding: 11px 12px 12px; z-index: 2; }
+    .tile.txt { min-height: 118px; }
+    .tile.txt .tt { position: relative; }
+    .tile .tcat { font-size: 9.5px; letter-spacing: .06em; opacity: .9; font-weight: 600; }
+    .tile .tnm { font-family: var(--serif); font-size: 15.5px; font-weight: 700; line-height: 1.25; margin-top: 4px; overflow-wrap: anywhere; }
+    .tile.txt .tsum { font-size: 11.5px; color: #d7cdb5; margin-top: 6px; line-height: 1.5; }
+
+    /* ===== 精油:索引字典版型(邊緣分類索引+密集條列) ===== */
+    .idxwrap { padding-right: 34px; }
+    .idxcat { position: sticky; top: calc(56px + env(safe-area-inset-top)); background: var(--bg); z-index: 5; display: flex; align-items: baseline; gap: 9px; padding: 12px 0 6px; margin-top: 4px; scroll-margin-top: 60px; }
+    .idxcat b { font-family: var(--serif); font-size: 16px; font-weight: 900; color: var(--green); }
+    .idxcat .ln { flex: 1; border-bottom: 1.5px solid var(--green); transform: translateY(-4px); opacity: .5; }
+    .idxcat .n { font-size: 11px; color: var(--sub); }
+    .identry { padding: 10px 2px; border-bottom: .5px solid var(--line); cursor: pointer; }
+    .identry:active { background: #eef2f0; }
+    .identry .inm { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+    .identry .inm .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--green)); margin-right: 7px; vertical-align: middle; transform: translateY(-1px); }
+    .identry .isum { font-size: 12.5px; color: var(--sub); line-height: 1.6; margin-top: 3px; }
+    .thumbnav { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 3px; }
+    .thumbnav button { border: 0; background: var(--green); color: #f3ecdb; font-size: 11px; font-weight: 700; padding: 7px 5px; border-radius: 4px 0 0 4px; cursor: pointer; line-height: 1.05; opacity: .92; writing-mode: vertical-rl; }
+    .thumbnav button:active { background: #2a5a44; }
+
     /* 點圖放大:全螢幕燈箱 */
     #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
     #lightbox.show { display: flex; }
@@ -476,6 +505,46 @@
       return head + rows;
     }
 
+    // 分類短標(給精油索引邊欄用):去掉「…｜」「…・」前綴後取前兩字
+    function labelOf(cat) { return String(cat).split('｜').pop().split('・').pop().slice(0, 2); }
+
+    // 圖牆:一張磚(有照片→圖磚;無照片→綠底文字磚);點整張進詳情
+    function tileHTML(it) {
+      const ph = effPhoto(it);
+      if (ph) {
+        return `<div class="tile" data-i="${esc(it.id)}"><img class="tp" src="${encodeURI(ph)}" alt="" loading="lazy"><div class="shade"></div>
+          <div class="tt"><div class="tcat">${esc(it.sub)}</div><div class="tnm">${esc(it.name)}</div></div></div>`;
+      }
+      return `<div class="tile txt" data-i="${esc(it.id)}"><div class="tt"><div class="tcat">${esc(it.sub)}</div><div class="tnm">${esc(it.name)}</div>${it.summary ? `<div class="tsum">${esc(it.summary)}</div>` : ''}</div></div>`;
+    }
+    function galleryHTML(cid, cats, groups) {
+      return cats.map(cat => `<div class="gcat" data-cat="${esc(cat)}">${esc(cat)}</div><div class="gal">${groups[cat].map(tileHTML).join('')}</div>`).join('');
+    }
+    // 索引:分類沾黏標題 + 密集條列(無圖);右緣分類索引條跳轉;點一則進詳情
+    function indexHTML(cid, cats, groups) {
+      const body = cats.map(cat => {
+        const ents = groups[cat].map(it =>
+          `<div class="identry" data-i="${esc(it.id)}"${it.dot ? ` style="--dot:${it.dot}"` : ''}><div class="inm"><span class="dot"></span>${esc(it.name)}</div>${it.summary ? `<div class="isum">${esc(it.summary)}</div>` : ''}</div>`).join('');
+        return `<div class="idxcat" data-cat="${esc(cat)}"><b>${esc(cat)}</b><span class="ln"></span><span class="n">${groups[cat].length}</span></div>${ents}`;
+      }).join('');
+      const nav = cats.length > 1 ? `<div class="thumbnav">${cats.map(c => `<button data-go="${esc(c)}">${esc(labelOf(c))}</button>`).join('')}</div>` : '';
+      return `<div class="idxwrap">${body}</div>${nav}`;
+    }
+    // 依主題 layout 產生瀏覽內容
+    function renderBody(cid, layout, cats, groups) {
+      if (layout === 'gallery') return galleryHTML(cid, cats, groups);
+      if (layout === 'index') return indexHTML(cid, cats, groups);
+      return cats.map(cat => groupHTML(cid, cat, groups[cat], false)).join('');
+    }
+    // 瀏覽模式的事件綁定(圖牆磚/索引條/索引邊欄/連結卡/放大圖)
+    function wireBrowse(scope, cid) {
+      scope.querySelectorAll('.tile[data-i], .identry[data-i]').forEach(el =>
+        el.onclick = () => { location.hash = 'i/' + encodeURIComponent(cid) + '/' + encodeURIComponent(el.dataset.i); });
+      scope.querySelectorAll('.thumbnav button').forEach(el =>
+        el.onclick = () => { const t = [...scope.querySelectorAll('.idxcat')].find(g => g.dataset.cat === el.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      scope.querySelectorAll('.entry.linkentry').forEach(el => el.onclick = () => window.open(el.dataset.link, '_blank', 'noopener'));
+    }
+
     function viewCollection(cid, query) {
       const c = coll(cid);
       if (!c) return viewHome();
@@ -501,8 +570,9 @@
         body = `<div class="empty-msg">找不到符合的內容</div>`;
       } else {
         const { cats, groups } = buildGroups(cid, list);
-        body = cats.map(cat => groupHTML(cid, cat, groups[cat], false)).join('');
-        if (!q) toc = tocHTML(cats);   // 沒搜尋時才顯示目錄
+        const layout = c.layout || 'manual';
+        body = renderBody(cid, layout, cats, groups);
+        if (!q && layout === 'manual') toc = tocHTML(cats);   // 沒搜尋、且是手冊版型才顯示頂端目錄
       }
       const searchBox = `<div class="search"><input id="q" type="search" placeholder="在「${esc(c.id)}」裡搜尋…" autocomplete="off" value="${esc(query || '')}"></div>`;
       return bar + `<div class="content">${searchBox}${toc}${body}</div>`;
@@ -550,7 +620,7 @@
         app.querySelectorAll('.delcard').forEach(el => el.onclick = () => deleteCard(el.dataset.nc, el.dataset.i));
         app.querySelectorAll('.restore').forEach(el => el.onclick = () => restoreCard(el.dataset.nc, el.dataset.i));
       } else {
-        app.querySelectorAll('.entry.linkentry').forEach(el => el.onclick = () => window.open(el.dataset.link, '_blank', 'noopener'));
+        if (cid) wireBrowse(app, cid);
         const qi = document.getElementById('q');
         if (qi) qi.oninput = e => { sessionQuery = e.target.value; renderListOnly(cid, sessionQuery); };
       }
@@ -573,9 +643,10 @@
       Array.from(content.children).forEach(ch => { if (!ch.classList.contains('search')) ch.remove(); });
       if (!list.length) { content.insertAdjacentHTML('beforeend', `<div class="empty-msg">找不到符合的內容</div>`); return; }
       const { cats, groups } = buildGroups(cid, list);
-      const toc = !q ? tocHTML(cats) : '';
-      content.insertAdjacentHTML('beforeend', toc + cats.map(cat => groupHTML(cid, cat, groups[cat], false)).join(''));
-      content.querySelectorAll('.entry.linkentry').forEach(el => el.onclick = () => window.open(el.dataset.link, '_blank', 'noopener'));
+      const layout = c.layout || 'manual';
+      const toc = (!q && layout === 'manual') ? tocHTML(cats) : '';
+      content.insertAdjacentHTML('beforeend', toc + renderBody(cid, layout, cats, groups));
+      wireBrowse(content, cid);
       content.querySelectorAll('.tocchip').forEach(el => el.onclick = () => {
         const t = [...content.querySelectorAll('.group-label')].find(g => g.dataset.cat === el.dataset.go);
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });

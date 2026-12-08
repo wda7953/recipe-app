@@ -5,6 +5,7 @@
       "id": "食譜",
       "emoji": "🍳",
       "subLabel": "分類",
+      "layout": "gallery",
       "count": 60,
       "items": [
         {
@@ -673,6 +674,7 @@
       "id": "精油",
       "emoji": "🌿",
       "subLabel": "分類",
+      "layout": "index",
       "count": 63,
       "items": [
         {
@@ -1374,6 +1376,7 @@
       "id": "網友推薦好物",
       "emoji": "🛍️",
       "subLabel": "國家",
+      "layout": "manual",
       "count": 22,
       "items": [
         {
@@ -1624,6 +1627,7 @@
       "id": "收藏",
       "emoji": "📌",
       "subLabel": "分類",
+      "layout": "manual",
       "count": 36,
       "items": [
         {
@@ -2028,6 +2032,7 @@
       "id": "清單",
       "emoji": "📋",
       "subLabel": "分類",
+      "layout": "manual",
       "count": 1,
       "items": [
         {
@@ -2047,6 +2052,7 @@
       "id": "Pilates",
       "emoji": "🧘",
       "subLabel": "分類",
+      "layout": "manual",
       "count": 4,
       "items": [
         {
