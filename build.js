@@ -13,7 +13,7 @@ const OUT = path.join(__dirname, 'data.json');
 // 主題設定：id＝資料夾名；emoji＝目錄圖示；subField＝該主題的次分類欄位
 const COLLECTIONS = [
   { id: '食譜', emoji: '🍳', dir: '食譜', subField: '分類', layout: 'gallery', catOrder: [
-    '料理', '湯品', '麵包', '甜點', '飲品', '醬料調味',
+    '料理', '湯品', '麵包', '甜點', '飲品', '醬料調味', '料理知識',
   ] },
   { id: '精油', emoji: '🌿', dir: '精油', subField: '分類', layout: 'index', catOrder: [
     '精油圖鑑｜情緒顯化', '精油圖鑑｜木質樹脂根部', '精油圖鑑｜花草柑橘美肌', '精油圖鑑｜居家辛香熱',
