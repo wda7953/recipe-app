@@ -1376,7 +1376,7 @@
       "id": "網友推薦好物",
       "emoji": "🛍️",
       "subLabel": "國家",
-      "layout": "manual",
+      "layout": "catalog",
       "count": 22,
       "items": [
         {
@@ -1627,7 +1627,7 @@
       "id": "收藏",
       "emoji": "📌",
       "subLabel": "分類",
-      "layout": "manual",
+      "layout": "quote",
       "count": 36,
       "items": [
         {

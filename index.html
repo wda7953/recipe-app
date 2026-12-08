@@ -179,6 +179,22 @@
     .thumbnav button { border: 0; background: var(--green); color: #f3ecdb; font-size: 11px; font-weight: 700; padding: 7px 5px; border-radius: 4px 0 0 4px; cursor: pointer; line-height: 1.05; opacity: .92; writing-mode: vertical-rl; }
     .thumbnav button:active { background: #2a5a44; }
 
+    /* ===== 網友推薦好物:型錄橫卡版型 ===== */
+    .pc { display: flex; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); align-items: center; cursor: pointer; }
+    .pc:active { background: #eef3f0; }
+    .pc .pcimg { width: 76px; height: 76px; border-radius: 12px; flex: none; object-fit: cover; background: #eef3f0; display: block; }
+    .pc .pcimg.noimg { display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--sub); }
+    .pc .pcbody { flex: 1; min-width: 0; }
+    .pc .pcnm { font-family: var(--serif); font-size: 15px; font-weight: 900; color: var(--ink); line-height: 1.28; overflow-wrap: anywhere; }
+    .pc .pcsm { font-size: 11.5px; color: var(--sub); margin-top: 4px; line-height: 1.45; }
+
+    /* ===== 收藏:引言索引版型(左線段落) ===== */
+    .qsec { margin-bottom: 4px; }
+    .qb { padding: 11px 2px 11px 13px; border-left: 3px solid #cdd8d2; margin-bottom: 3px; cursor: pointer; }
+    .qb:active { background: #eef3f0; }
+    .qb .qbnm { font-family: var(--serif); font-size: 15px; font-weight: 900; color: var(--green); line-height: 1.3; overflow-wrap: anywhere; }
+    .qb .qbsm { font-size: 12px; color: var(--sub); margin-top: 4px; line-height: 1.5; }
+
     /* 點圖放大:全螢幕燈箱 */
     #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
     #lightbox.show { display: flex; }
@@ -549,18 +565,44 @@
       const nav = cats.length > 1 ? `<div class="thumbnav">${cats.map(c => `<button data-go="${esc(c)}">${esc(labelOf(c))}</button>`).join('')}</div>` : '';
       return `<div class="idxwrap">${body}</div>${nav}`;
     }
+    // 國家對應國旗(好物型錄分類標頭用)
+    function flagOf(cat) { return ({ '台灣': '🇹🇼', '日本': '🇯🇵', '韓國': '🇰🇷', '泰國': '🇹🇭', '德國': '🇩🇪', '芬蘭': '🇫🇮', '綜合': '🌐' })[cat] || ''; }
+    // 型錄:分類標頭 + 橫卡(左方圖/右品名摘要);點整張進詳情
+    function catalogHTML(cid, cats, groups) {
+      return cats.map(cat => {
+        const rows = groups[cat].map(it => {
+          const ph = effPhoto(it);
+          const img = ph ? `<img class="pcimg" src="${encodeURI(ph)}" alt="" loading="lazy">` : `<div class="pcimg noimg">🛍️</div>`;
+          return `<div class="pc" data-i="${esc(it.id)}">${img}<div class="pcbody"><div class="pcnm">${esc(it.name)}</div>${it.summary ? `<div class="pcsm">${esc(it.summary)}</div>` : ''}</div></div>`;
+        }).join('');
+        const fl = flagOf(cat);
+        return `<div class="gcat" data-cat="${esc(cat)}">${fl ? fl + ' ' : ''}${esc(cat)}</div><div class="cat-list">${rows}</div>`;
+      }).join('');
+    }
+    // 引言索引:分類標頭 + 左線引言段落(標題+摘要);右緣分類索引條;點一則進詳情
+    function quoteHTML(cid, cats, groups) {
+      const body = cats.map(cat => {
+        const ents = groups[cat].map(it =>
+          `<div class="qb" data-i="${esc(it.id)}"><div class="qbnm">${esc(it.name)}</div>${it.summary ? `<div class="qbsm">${esc(it.summary)}</div>` : ''}</div>`).join('');
+        return `<div class="gcat" data-cat="${esc(cat)}">${esc(cat)}</div><div class="qsec">${ents}</div>`;
+      }).join('');
+      const nav = cats.length > 1 ? `<div class="thumbnav">${cats.map(c => `<button data-go="${esc(c)}">${esc(labelOf(c))}</button>`).join('')}</div>` : '';
+      return `<div class="idxwrap">${body}</div>${nav}`;
+    }
     // 依主題 layout 產生瀏覽內容
     function renderBody(cid, layout, cats, groups) {
       if (layout === 'gallery') return galleryHTML(cid, cats, groups);
       if (layout === 'index') return indexHTML(cid, cats, groups);
+      if (layout === 'catalog') return catalogHTML(cid, cats, groups);
+      if (layout === 'quote') return quoteHTML(cid, cats, groups);
       return cats.map(cat => groupHTML(cid, cat, groups[cat], false)).join('');
     }
     // 瀏覽模式的事件綁定(圖牆磚/索引條/索引邊欄/連結卡/放大圖)
     function wireBrowse(scope, cid) {
-      scope.querySelectorAll('.tile[data-i], .identry[data-i]').forEach(el =>
+      scope.querySelectorAll('.tile[data-i], .identry[data-i], .pc[data-i], .qb[data-i]').forEach(el =>
         el.onclick = () => { location.hash = 'i/' + encodeURIComponent(cid) + '/' + encodeURIComponent(el.dataset.i); });
       scope.querySelectorAll('.thumbnav button').forEach(el =>
-        el.onclick = () => { const t = [...scope.querySelectorAll('.idxcat')].find(g => g.dataset.cat === el.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        el.onclick = () => { const t = [...scope.querySelectorAll('.idxcat, .gcat')].find(g => g.dataset.cat === el.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       scope.querySelectorAll('.entry.linkentry').forEach(el => el.onclick = () => window.open(el.dataset.link, '_blank', 'noopener'));
     }
 

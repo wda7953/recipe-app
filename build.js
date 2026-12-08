@@ -20,10 +20,10 @@ const COLLECTIONS = [
     '配方｜臉部美肌', '配方｜頭髮頭皮', '配方｜身體代謝', '配方｜居家除蟲', '配方｜情緒放鬆',
     '使用清單・對照',
   ] },
-  { id: '網友推薦好物', emoji: '🛍️', dir: '網友推薦好物', subField: '國家', catOrder: [
+  { id: '網友推薦好物', emoji: '🛍️', dir: '網友推薦好物', subField: '國家', layout: 'catalog', catOrder: [
     '台灣', '日本', '韓國', '泰國', '德國', '芬蘭', '綜合',
   ] },
-  { id: '收藏', emoji: '📌', dir: '收藏', subField: '分類', catOrder: [
+  { id: '收藏', emoji: '📌', dir: '收藏', subField: '分類', layout: 'quote', catOrder: [
     '知識｜身心靈', '知識｜健康減脂', '知識｜料理飲食', '知識｜訓練',
     '好物採買', 'AI與工具', '參考雜項',
   ] },
