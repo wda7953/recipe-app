@@ -149,11 +149,12 @@
     .tile img.tp { display: block; width: 100%; height: auto; }
     .tile .shade { position: absolute; left: 0; right: 0; bottom: 0; top: 38%; background: linear-gradient(to top, rgba(12,20,16,.84), transparent); }
     .tile .tt { position: absolute; left: 0; right: 0; bottom: 0; padding: 11px 12px 12px; z-index: 2; }
-    .tile.txt { min-height: 118px; }
+    .tile.txt { min-height: 116px; background: #eef3f0; border: 1px solid var(--line); color: var(--ink); }
     .tile.txt .tt { position: relative; }
     .tile .tcat { font-size: 9.5px; letter-spacing: .06em; opacity: .9; font-weight: 600; }
+    .tile.txt .tcat { color: var(--green); opacity: 1; }
     .tile .tnm { font-family: var(--serif); font-size: 15.5px; font-weight: 700; line-height: 1.25; margin-top: 4px; overflow-wrap: anywhere; }
-    .tile.txt .tsum { font-size: 11.5px; color: #d7cdb5; margin-top: 6px; line-height: 1.5; }
+    .tile.txt .tsum { font-size: 11.5px; color: var(--sub); margin-top: 6px; line-height: 1.5; }
 
     /* ===== 精油:索引字典版型(邊緣分類索引+密集條列) ===== */
     .idxwrap { padding-right: 34px; }
