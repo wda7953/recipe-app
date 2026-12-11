@@ -2052,7 +2052,7 @@
       "id": "Pilates",
       "emoji": "🧘",
       "subLabel": "分類",
-      "layout": "manual",
+      "layout": "catalog",
       "count": 5,
       "items": [
         {

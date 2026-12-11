@@ -28,7 +28,9 @@ const COLLECTIONS = [
     '好物採買', 'AI與工具', '參考雜項',
   ] },
   { id: '清單', emoji: '📋', dir: '清單', subField: '分類' },
-  { id: 'Pilates', emoji: '🧘', dir: 'pilates', subField: '分類' },
+  { id: 'Pilates', emoji: '🧘', dir: 'pilates', subField: '分類', layout: 'catalog', catOrder: [
+    '師資之路', '動作知識',
+  ] },
 ];
 
 // 解析簡化版 YAML frontmatter（key: value 單行；值可含引號；[a, b] 當陣列）

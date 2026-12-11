@@ -572,10 +572,11 @@
     function flagOf(cat) { return ({ '台灣': '🇹🇼', '日本': '🇯🇵', '韓國': '🇰🇷', '泰國': '🇹🇭', '德國': '🇩🇪', '芬蘭': '🇫🇮', '綜合': '🌐' })[cat] || ''; }
     // 型錄:分類標頭 + 橫卡(左方圖/右品名摘要);點整張進詳情
     function catalogHTML(cid, cats, groups) {
+      const fallback = (coll(cid) || {}).emoji || '🛍️';   // 沒圖佔位用該主題 emoji(網友推薦好物=🛍️、Pilates=🧘)
       return cats.map(cat => {
         const rows = groups[cat].map(it => {
           const ph = effPhoto(it);
-          const img = ph ? `<img class="pcimg" src="${encodeURI(ph)}" alt="" loading="lazy">` : `<div class="pcimg noimg">🛍️</div>`;
+          const img = ph ? `<img class="pcimg" src="${encodeURI(ph)}" alt="" loading="lazy">` : `<div class="pcimg noimg">${esc(fallback)}</div>`;
           return `<div class="pc" data-i="${esc(it.id)}">${img}<div class="pcbody"><div class="pcnm">${esc(it.name)}</div>${it.summary ? `<div class="pcsm">${esc(it.summary)}</div>` : ''}</div></div>`;
         }).join('');
         const fl = flagOf(cat);
