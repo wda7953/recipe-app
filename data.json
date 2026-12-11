@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "collections": [
     {
       "id": "食譜",
@@ -2053,8 +2053,19 @@
       "emoji": "🧘",
       "subLabel": "分類",
       "layout": "manual",
-      "count": 4,
+      "count": 5,
       "items": [
+        {
+          "id": "中英口令對照-Anti Gravity Mat",
+          "name": "中英口令對照：Anti Gravity Mat",
+          "sub": "師資之路",
+          "source": "Pilatesology｜Anti Gravity Mat (Cynthia Shipley, Intermediate Mat)",
+          "summary": "Cynthia Shipley《Anti Gravity Mat》整堂課的中英逐句對照練習頁：左右對照＋卡拉OK式逐句高亮朗讀＋單句循環，練教學口令用",
+          "photo": "",
+          "link": "https://claude.ai/artifact/KvjCEUNd48YFh2cbkCPwnb",
+          "dot": "",
+          "body": "# 中英口令對照：Anti Gravity Mat\n\nCynthia Shipley 這堂古典墊上課（Pilatesology）整堂逐字稿的**中英逐句對照練習頁**，拿來練教學英語口令。\n\n## 功能\n- **左右對照**：英文左、中文右，一句一列平行排（手機自動上下疊）。\n- **卡拉OK式逐句朗讀**：按 ▶ 播放，目前句子高亮＋自動捲到中央，已過的變暗；可開英文語音念出來、念完自動跳下一句（可調語速 0.7–1×）。\n- **🔂 單句循環**：卡在某句反覆唸，練發音／記憶用。\n- **只看英文／只看中文**：遮住一邊自我測驗。\n- **術語小詞典**：powerhouse、navel to spine、articulate、C curve、scoop、anchor… 固定譯法。\n\n## 課程段落（26 段）\n靠牆暖身呼吸 → 靠牆手臂上舉/畫圈 → 靠牆往下捲+垂掛畫圈 → 靠牆深蹲 → 靠牆站姿 Roll Up → 靠牆單腿/樹式 → 轉到墊子 → The Hundred → Roll Up → Single Leg Circles → Rolling Like a Ball → Single/Double Leg Stretch → Single/Double Straight Leg → Criss-Cross → Spine Stretch Forward → Open Leg Rocker → Corkscrew → Saw → Swan/Single Leg Kicks → Double Leg Kicks → Neck Pull → Sidekicks → Teaser → Seal 收尾。\n\n> 原課在 Pilatesology（付費會員站），音檔鎖在會員後台不另存；此頁用逐字稿做離線練口令。"
+        },
         {
           "id": "課堂英語-自我介紹與背景",
           "name": "課堂英語：自我介紹與背景",
