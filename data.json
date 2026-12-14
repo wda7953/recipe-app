@@ -1443,7 +1443,7 @@
       "emoji": "🛍️",
       "subLabel": "國家",
       "layout": "catalog",
-      "count": 32,
+      "count": 31,
       "items": [
         {
           "id": "不含薄荷牙膏",
@@ -1633,17 +1633,6 @@
           "body": "# 零油熱風烤糙米餅(현미)\n\n- **品項**:기름제로 열풍에 구운 현미(零油・熱風烤糙米餅,HACCP)\n- **哪裡買**:韓國\n- **心得**:完全沒有調味,靠咀嚼帶出米的自然甜味"
         },
         {
-          "id": "韓國-slow.and服飾品牌",
-          "name": "韓國-slow.and 服飾品牌",
-          "sub": "韓國",
-          "source": "slow.and（IG @slow.and，91.5 萬粉絲）",
-          "summary": "韓國自製服飾品牌 slow.and，官方商城訂購 365 天免費換尺寸",
-          "photo": "photos/網友推薦好物/韓國-slow.and服飾品牌.jpg",
-          "link": "",
-          "dot": "",
-          "body": "# 韓國-slow.and 服飾品牌\n\n- **品項**：韓國自製服飾品牌（슬로우앤드），秋冬服裝為主\n- **哪裡買**：官方商城 www.slowand.com；實體店「slow.and 安國」安國洞 134（IG @slowand.anguk）\n- **心得／特色**：官方商城訂購 365 天免費換尺寸\n- 價格：待補"
-        },
-        {
           "id": "韓國-BeautyofJoseon防曬乳與Numbuzin面膜",
           "name": "Beauty of Joseon 防曬乳＋Numbuzin 數字面膜",
           "sub": "韓國",
@@ -1804,7 +1793,7 @@
       "emoji": "📌",
       "subLabel": "分類",
       "layout": "quote",
-      "count": 23,
+      "count": 24,
       "items": [
         {
           "id": "大度寬容包容的層次",
@@ -2058,6 +2047,17 @@
           "link": "",
           "dot": "",
           "body": "# OGO-旅客邦 eSIM\n\n- **是什麼**：旅遊 eSIM 品牌，主打當地原生電信、高速穩定上網\n- **網址**：https://ogo-trip.com\n- **IG**：ogo_trip\n\n> 出國上網 eSIM 參考帳號。帳號也常整理旅遊實用資訊（日本藥妝人氣醫藥品、福岡景點、韓國/日本航班行動電源規定、首爾住宿區比較等）。"
+        },
+        {
+          "id": "slow.and髮型參考",
+          "name": "slow.and 髮型參考",
+          "sub": "參考雜項",
+          "source": "Instagram @slow.and",
+          "summary": "韓國 IG @slow.and 的髮型參考收藏",
+          "photo": "photos/收藏/slow.and髮型參考.jpg",
+          "link": "",
+          "dot": "",
+          "body": "# slow.and 髮型參考\n\n想收集的髮型，來自韓國服飾品牌 IG 帳號 @slow.and（slowand.com）模特兒的造型。\n\n- 參考用途：髮型（長直髮／瀏海造型）\n- 來源帳號：Instagram @slow.and"
         }
       ]
     },
